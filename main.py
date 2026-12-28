@@ -39,7 +39,14 @@ async def get_data():
         items.append(data_helper(document))
     return items
       
-    
+
+@app.get("/test/showdata")
+async def show_data():
+    items = []
+    cursor = testdata.find({})
+    async for document in cursor:
+        items.append(data_helper(document))
+    return items    
     
     
 
